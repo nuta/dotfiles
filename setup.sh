@@ -43,7 +43,14 @@ macos() {
    defaults write com.apple.Safari WebAutomaticSpellingCorrectionEnabled -bool false
    # Finder
    defaults write com.apple.finder FXDefaultSearchScope -string SCcf
-
+   # Trackpad: tap to click, 3-finger drag, max tracking speed (needs re-login)
+   defaults write com.apple.AppleMultitouchTrackpad Clicking -bool true
+   defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag -bool true
+   defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+   defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
+   # Mouse: max tracking and scroll speed (needs re-login)
+   defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
+   defaults write NSGlobalDomain com.apple.scrollwheel.scaling -float 1.7
 
     killall Finder && killall Dock
 }
