@@ -1,0 +1,31 @@
+export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
+
+alias as="a;s"
+alias s="ls -F --color"
+alias ss="ls -Falh --color"
+alias a="cd"
+alias p="popd"
+alias q=" exit"
+alias g="git"
+alias gs=" g s"
+alias gr="grep --color"
+alias hd="hexdump -C"
+alias rrr="reset; stty susp undef"
+alias z=" cd .."
+alias zz=" cd ../.."
+alias zzz=" cd ../../.."
+alias zzzz=" cd ../../../.."
+alias zzzzz=" cd ../../../../.."
+alias sudo="sudo -E "
+
+if [ "$(uname)" = "Darwin" ]; then
+    export HOMEBREW_NO_AUTO_UPDATE=1
+    export HOMEBREW_NO_INSTALL_CLEANUP=1
+    export HOMEBREW_NO_ANALYTICS=1
+
+    alias o="open"
+    alias ls="gls"
+    alias tar="gtar"
+    alias find="gfind"
+    alias dircolors="gdircolors"
+fi

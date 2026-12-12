@@ -2,32 +2,27 @@
 editor = nano
 quotepath = false
 untrackedCache = true
-	pager = delta
 
 [user]
 name = Seiya Nuta
 email = nuta@seiya.me
-signingkey = 1094334A40197317F80F054D5FD7EFFECB54BAB7
 
 [color]
 ui = auto
 status = auto
 diff = auto
 branch = auto
-interative = auto
+interactive = auto
 
 [color "diff"]
 whitespace = "red reverse"
-
-[delta]
-navigate = true
 
 [merge]
 conflictStyle = zdiff3
 
 [alias]
 a = add
-b = brach
+b = branch
 p = push
 pu= push -u
 pf= push --force-with-lease
@@ -44,7 +39,7 @@ rc= rebase --continue
 s = status --short --branch
 df= diff
 st= diff --staged
-l = log --pretty=oneline -n 20 --graph --abbrev-commit
+l = log --graph --decorate --oneline -n 30
 wip = "!git add -A .; git commit -m Update"
 squashed-merge = "merge --squash --no-commit"
 
@@ -57,25 +52,25 @@ sort = version:refname
 [diff]
 colorMoved = default
 renames = copies
+algorithm = histogram
 compactionHeuristic = true
 
 [commit]
 # gpgsign = true
 
 [push]
+autoSetupRemote = true
 default = current
 
 [pull]
 ff = only
+rebase = true
+
+[fetch]
+prune = true
 
 [grep]
 lineNumber = true
 
 [init]
 defaultBranch = main
-
-[filter "lfs"]
-process = git-lfs filter-process
-required = true
-clean = git-lfs clean -- %f
-smudge = git-lfs smudge -- %f
